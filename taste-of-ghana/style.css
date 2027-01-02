@@ -70,3 +70,23 @@ footer .logo{color:var(--gold)}
 @keyframes rise{from{opacity:0;transform:translateY(30px)}}
 @keyframes steam{50%{transform:translateY(-16px) skewX(12deg);opacity:.8}}
 @media(prefers-reduced-motion:reduce){.play:not(.force) *{animation:none!important}}
+
+.weekly-section{background:#f4ecd9}
+.weekly-intro{max-width:780px;margin:0 auto 2rem;text-align:center}
+.weekly-layout{display:grid;grid-template-columns:minmax(240px,.8fr) minmax(0,1.4fr);gap:2rem;align-items:start;max-width:1200px;margin:auto}
+.weekly-basket,#weekly-form{background:#fff;border-radius:22px;padding:clamp(1.2rem,3vw,2rem);box-shadow:0 8px 28px rgba(18,60,43,.07)}
+.weekly-basket{position:sticky;top:100px}
+.weekly-basket h3,#weekly-form h3{font-family:"Bricolage Grotesque",Georgia,serif;color:var(--green);font-size:1.5rem;margin-top:0}
+#weekly-form label{margin-bottom:1rem}
+#weekly-form input,#weekly-form select,#weekly-form textarea{margin-top:.35rem}
+.weekly-days{display:grid;gap:1rem;margin:1.5rem 0}
+.day-choice{padding:1rem;border:1px solid #e3dac7;border-radius:16px;background:#fffdf8}
+.day-choice>label:first-child{font-weight:700;color:var(--green);font-size:1.08rem}
+.day-choice .request-label{font-size:.93rem;margin-top:.8rem}
+.holiday-note,.small-note{font-size:.9rem;color:#5b625d}
+.holiday-excluded{padding:.7rem 1rem;background:#fff2df;border-left:4px solid var(--gold);border-radius:8px;margin:.2rem 0}
+.form-error{color:#a92f25;font-weight:700}
+#weekly-status{margin-top:1rem}
+#weekly-status a{color:var(--green);font-weight:700}
+#send-weekly{width:100%}
+@media(max-width:800px){.weekly-layout{grid-template-columns:1fr}.weekly-basket{position:static}}

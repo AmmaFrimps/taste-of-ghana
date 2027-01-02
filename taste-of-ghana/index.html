@@ -10,7 +10,7 @@
 <body>
 <header>
   <a class="logo" href="#home">Taste of Ghana</a>
-  <nav><a href="#cook">Our cook</a><a href="#menu">Menu</a><a href="#welcome">Sign up</a><a href="#contact">Contact</a><a href="#order">Basket (<span id="count">0</span>)</a></nav>
+  <nav><a href="#cook">Our cook</a><a href="#menu">Menu</a><a href="#weekly-order">Weekly lunch</a><a href="#contact">Contact</a><a href="#menu">Menu basket (<span id="count">0</span>)</a></nav>
 </header>
 <main>
 <section id="home" class="hero">
@@ -40,49 +40,32 @@
   <div id="cards" class="cards"></div>
 </section>
 
-<section id="welcome" class="welcome">
-  <div class="face"><img id="chef" src="images/cook.jpg" alt="Your cook welcoming you"></div>
-  <div class="hello">
-    <h2>Akwaaba! Let me cook for you.</h2>
-    <p>Sign up below, choose your favourites and I’ll have them ready on your day each week.</p>
-    <a class="btn gold" href="#signup">Sign me up</a>
-    <button class="btn line" type="button" id="replay">Play animation</button>
+<section id="weekly-order" class="weekly-section">
+  <div class="weekly-intro">
+    <h2>Plan your lunch for the week</h2>
+    <p>Choose your Ghanaian favourites for each working day. Saturdays, Sundays and Ghanaian public holidays are excluded.</p>
   </div>
-  <div class="pot" aria-hidden="true"><i></i><i></i><i></i><b></b></div>
-</section>
-
-<section id="signup" class="split">
-  <div><h2>Sign up for weekly orders</h2><p>Save your details once, choose your meals, then pick the day you want them each week. No password needed.</p></div>
-  <form id="join" novalidate>
-    <label>Full name<input name="name" autocomplete="name"></label>
-    <label>Phone number<input name="phone" type="tel" autocomplete="tel"></label>
-    <label>WhatsApp number<input name="whatsapp" type="tel" autocomplete="tel"></label>
-    <label>Delivery address or location<input name="address" autocomplete="street-address"></label>
-    <p>By signing up, you agree that Taste of Ghana may keep these details and contact you about orders.</p>
-    <button class="btn green">Sign up</button> <button class="btn line" type="button" id="forget">Remove my details from this device</button>
-    <div id="joined" role="status"></div>
-  </form>
-</section>
-
-<section id="order" class="split">
-  <div>
-    <h2>Your basket</h2>
-    <ul id="basket"></ul>
-    <p class="total">Total: <span id="total">GH₵0</span></p>
-    <p>Any delivery fee is confirmed with you on WhatsApp.</p>
+  <div class="weekly-layout">
+    <aside class="weekly-basket">
+      <h3>Your menu</h3>
+      <ul id="basket"></ul>
+      <p class="total">Menu basket total: <span id="total">GH₵0</span></p>
+      <p>Use the weekly planner to choose a meal for each day. Any delivery fee will be confirmed on WhatsApp.</p>
+    </aside>
+    <form id="weekly-form" novalidate>
+      <h3>Your details</h3>
+      <label>Full name<input name="name" autocomplete="name" required></label>
+      <label>Phone number<input name="phone" type="tel" autocomplete="tel" placeholder="e.g. 024 123 4567" required></label>
+      <label>Company name<input name="company" autocomplete="organization" required></label>
+      <label>Company location / delivery address<input name="companyLocation" placeholder="e.g. Airport City, Accra" required></label>
+      <label>Choose the Monday of your lunch week<input id="week-start" name="weekStart" type="date" required></label>
+      <p class="holiday-note">Only weekdays that are not Ghanaian public holidays will be shown. If a public holiday date has not yet been announced, it will be added to the holiday calendar when confirmed.</p>
+      <div id="weekly-days" class="weekly-days" aria-live="polite"><p>Select a Monday to see the available lunch days.</p></div>
+      <button class="btn green" id="send-weekly" type="submit">Submit weekly lunch preferences</button>
+      <div id="weekly-status" role="status"></div>
+      <p class="small-note">Your WhatsApp message will open with your selections. Please press Send in WhatsApp to submit your order.</p>
+    </form>
   </div>
-  <form id="form" novalidate>
-    <label>Full name<input name="name" autocomplete="name" required></label>
-    <label>Phone number<input name="phone" type="tel" autocomplete="tel" required></label>
-    <label>Delivery or pickup<select name="type"><option>Delivery</option><option>Pickup</option></select></label>
-    <label>Delivery address or location<input name="address" autocomplete="street-address"></label>
-    <label>How often?<select name="frequency"><option>One time</option><option>Every week</option></select></label>
-    <label hidden>Day each week<select name="day"><option>Monday</option><option>Tuesday</option><option>Wednesday</option><option>Thursday</option><option>Friday</option><option>Saturday</option></select></label>
-    <label>Additional instructions<textarea name="notes" rows="3"></textarea></label>
-    <button class="btn green" id="send">Send order on WhatsApp</button>
-    <p>To change or stop a weekly order, message us on WhatsApp.</p>
-    <div id="status" role="status"></div>
-  </form>
 </section>
 
 <section>
